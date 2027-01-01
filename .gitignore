@@ -1,0 +1,22 @@
+# Environnement virtuel Python (ne doit jamais être poussé sur GitHub)
+.venv/
+venv/
+
+# Fichiers Python compilés
+__pycache__/
+*.pyc
+
+# Base locale (données d'exploitation, sauvegarder à part)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Secrets locaux (ne jamais pousser sur GitHub)
+.streamlit/secrets.toml
+
+# Skills d'agents installés localement (symlinks vers le venv)
+.agents/skills/
+.claude/skills/
+.neon
+node_modules/
+.env.local
