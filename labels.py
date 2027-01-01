@@ -109,7 +109,7 @@ def generer_etiquette_mp(mp, label_w=520, label_h=260):
     return label
 
 
-def generer_bordereau_livraison(livraison, label_w=640, label_h=360):
+def generer_bordereau_livraison(livraison, label_w=640, label_h=400):
     """Bordereau de livraison imprimable (QR + client + lignes)."""
     qr_img = generer_qr_image(contenu_qr_livraison(livraison["id"]))
     img = Image.new("RGB", (label_w, label_h), "white")
@@ -121,7 +121,7 @@ def generer_bordereau_livraison(livraison, label_w=640, label_h=360):
     draw.text((x, 48), f"Client: {val(livraison.get('client'))}"[:42], font=_font(size=13), fill="black")
     draw.text((x, 71), f"Date: {val(livraison.get('date_livraison'))}", font=_font(size=13), fill="black")
     draw.text((x, 94), f"Statut: {statut}", font=_font(size=13), fill="black")
-    y = 140
+    y = 215
     for lig in (livraison.get("lignes") or [])[:8]:
         qte = lig.get("quantite", "-")
         qte_str = f"{float(qte):,.0f}".replace(",", " ") if isinstance(qte, (int, float)) else str(qte)

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل استخدام تطبيق Maklada — التتبع عبر رموز QR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>دليل استخدام تطبيق Maklada</h1>
+  <p>تطبيق ويب لتتبع المخزون عبر رموز QR: المنتجات النهائية، المواد الأولية (FM / MC)، التنبيهات، وعمليات التسليم.</p>
+  <span class="badge">دليل الطالب — الواجهة بالفرنسية والشرح بالعربية</span>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc" aria-label="فهرس الدليل">
+    <h2>فهرس الدليل</h2>
+    <ol>
+      <li><a href="#intro">ما هو التطبيق؟</a></li>
+      <li><a href="#login">تسجيل الدخول</a></li>
+      <li><a href="#nav">القائمة الجانبية</a></li>
+      <li><a href="#accueil">الصفحة الرئيسية Accueil</a></li>
+      <li><a href="#etiquette">إنشاء ملصق QR</a></li>
+      <li><a href="#scanner">مسح QR والبحث</a></li>
+      <li><a href="#masse">توليد الملصقات دفعة واحدة</a></li>
+      <li><a href="#pdf">لوحة PDF للطباعة</a></li>
+      <li><a href="#mp">المواد الأولية</a></li>
+      <li><a href="#alertes">تنبيهات المخزون</a></li>
+      <li><a href="#livraisons">التسليمات</a></li>
+      <li><a href="#scenario">تمرين كامل خطوة بخطوة</a></li>
+      <li><a href="#errors">أخطاء شائعة وحلولها</a></li>
+      <li><a href="#glossaire">قاموس المصطلحات الفرنسية</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="intro">
+    <h2><span class="num">1</span> ما هو التطبيق؟</h2>
+    <p>تطبيق <strong>Maklada</strong> يتابع مخزون المستودع. لكل سطر مخزون ملصق يحمل رمز QR. عند مسح الرمز تعرف فوراً: المقال، الدفعة (Lot)، المكان، المستودع، والكمية المتوفرة.</p>
+    <ul>
+      <li><strong>المنتجات النهائية</strong>: نأتي بها من ملف التصدير الخاص بـ Dynamics AX.</li>
+      <li><strong>المواد الأولية</strong>: عائلتان، <span class="fr">FM</span> و <span class="fr">MC</span>، مع حركات دخول وخروج.</li>
+      <li><strong>التسليمات</strong>: إنشاء تسليم، خصم الكمية من المخزون عند الشحن، وطباعة وصل بحمل QR.</li>
+      <li><strong>التنبيهات</strong>: تُظهر النفاد (Rupture) والمخزون المنخفض (Stock faible).</li>
+    </ul>
+
+    <h3>قبل البدء</h3>
+    <ol>
+      <li>افتح الرابط الذي يرسله لك الأستاذ في المتصفح (Chrome أو Edge). لا تحتاج تثبيت أي برنامج.</li>
+      <li>من الحاسوب: كل الصفحات تعمل. من الهاتف: كل الصفحات تعمل، والكاميرا متاحة للمسح.</li>
+      <li>الواجهة بالفرنسية. هذا الدليل يشرح كل زر باسمه الفرنسي. راجع <a href="#glossaire">قاموس المصطلحات</a> عند الحاجة.</li>
+    </ol>
+
+    <div class="box tip">
+      <strong>فكرة مهمة</strong>
+      الكمية التي تراها في التطبيق اسمها <span class="fr">Stock effectif</span> (المخزون الفعلي). هي الكمية الأصلية ناقص التسليمات المسجلة. اعتمد عليها دائماً.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="login">
+    <h2><span class="num">2</span> تسجيل الدخول</h2>
+    <ol class="steps">
+      <li>افتح رابط التطبيق. تظهر صفحة <span class="fr">Connexion</span>.</li>
+      <li>اكتب اسم المستخدم في خانة <span class="fr">Nom d'utilisateur</span>.</li>
+      <li>اكتب كلمة المرور في خانة <span class="fr">Mot de passe</span>.</li>
+      <li>اضغط زر <span class="fr">Se connecter</span>.</li>
+    </ol>
+
+    <div class="mock">
+      <div class="mock-label">شكل صفحة الدخول في التطبيق (الواجهة بالفرنسية)</div>
+      <div class="screen">
+        <h4>Connexion</h4>
+        <p class="sub">Maklada — Traçabilité par QR Code. Connectez-vous pour continuer.</p>
+        <div class="field"><span>Nom d'utilisateur</span><div class="input">admin</div></div>
+        <div class="field"><span>Mot de passe</span><div class="input">••••••••</div></div>
+        <div class="btn">Se connecter</div>
+      </div>
+    </div>
+
+    <h3>الحسابات الافتراضية</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>اسم المستخدم</th><th>كلمة المرور</th><th>الدور</th><th>ما يستطيع فعله</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="fr-cell">admin</td><td class="fr-cell">admin123</td><td class="fr-cell">admin</td><td>كل الصلاحيات، بما فيها تعديل العتبات وإلغاء التسليمات.</td></tr>
+          <tr><td class="fr-cell">responsable</td><td class="fr-cell">resp123</td><td class="fr-cell">responsable</td><td>مثل admin: تعديل العتبات وإلغاء التسليمات.</td></tr>
+          <tr><td class="fr-cell">magasinier</td><td class="fr-cell">mag123</td><td class="fr-cell">magasinier</td><td>يعمل كل الصفحات العادية: الملصقات، المسح، التسليمات، حركات المواد الأولية. لا يعدل العتبات ولا يلغي تسليماً.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box warn">
+      <strong>كلمة المرور خاطئة؟</strong>
+      تظهر الرسالة <span class="fr">Nom d'utilisateur ou mot de passe incorrect.</span> تحقق من الحروف الكبيرة والصغيرة، ومن عدم وجود مسافة زائدة. ثم أعد المحاولة.
+    </div>
+    <div class="box tip">
+      <strong>الخروج</strong>
+      اضغط <span class="fr">Se déconnecter</span> أسفل القائمة الجانبية. اخرج دائماً إذا استعملت حاسوباً مشتركاً.
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="nav">
+    <h2><span class="num">3</span> القائمة الجانبية</h2>
+    <p>بعد الدخول تظهر القائمة الجانبية على يسار الشاشة. هي مقسمة إلى 3 مجموعات:</p>
+
+    <div class="two-col">
+      <div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>المجموعة</th><th>الصفحة (بالفرنسية)</th><th>الوظيفة</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="5"><strong>Stock</strong></td><td class="fr-cell">Accueil</td><td>لوحة المعلومات والمخزون</td></tr>
+              <tr><td class="fr-cell">Étiquette QR</td><td>إنشاء ملصق QR لسطر مخزون</td></tr>
+              <tr><td class="fr-cell">Scanner / Rechercher</td><td>مسح ملصق أو بحث يدوي</td></tr>
+              <tr><td class="fr-cell">Génération en masse</td><td>ملصقات كثيرة في ملف ZIP</td></tr>
+              <tr><td class="fr-cell">Planche PDF</td><td>ملصقات كثيرة في ملف PDF للطباعة</td></tr>
+              <tr><td rowspan="2"><strong>Entrepôt</strong></td><td class="fr-cell">Matières premières</td><td>المواد الأولية FM / MC</td></tr>
+              <tr><td class="fr-cell">Alertes de stock</td><td>التنبيهات والعتبات</td></tr>
+              <tr><td><strong>Livraisons</strong></td><td class="fr-cell">Livraisons</td><td>التسليمات والوصولات</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="mock">
+          <div class="mock-label">شكل القائمة الجانبية</div>
+          <div class="side">
+            <div class="brand">MAKLADA</div>
+            <div class="brand-sub">Traçabilité par QR Code</div>
+            <div class="grp">Stock</div>
+            <div class="item">Accueil</div>
+            <div class="item active">Étiquette QR</div>
+            <div class="item">Scanner / Rechercher</div>
+            <div class="item">Génération en masse</div>
+            <div class="item">Planche PDF</div>
+            <div class="grp">Entrepôt</div>
+            <div class="item">Matières premières</div>
+            <div class="item">Alertes de stock</div>
+            <div class="grp">Livraisons</div>
+            <div class="item">Livraisons</div>
+            <div class="logout">Se déconnecter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="accueil">
+    <h2><span class="num">4</span> الصفحة الرئيسية <span class="fr">Accueil</span></h2>
+    <p>هذه أول صفحة تظهر لك بعد الدخول. تعرض صورة عامة عن المخزون.</p>
+
+    <h3>ما تراه في الصفحة</h3>
+    <ul>
+      <li><strong>بطاقات الأرقام</strong>: <span class="fr">Ruptures</span> (نفد المخزون)، <span class="fr">Stock faible</span> (مخزون منخفض)، <span class="fr">Stock inconnu</span> (كمية غير معروفة)، <span class="fr">Alertes totales</span> (مجموع التنبيهات). وفي السطر الثاني: عدد الأسطر، عدد المقالات، عدد المستودعات، والمخزون الفعلي الكلي.</li>
+      <li><strong>رسمان بيانيان</strong>: المخزون حسب المستودع، والتنبيهات حسب النوع.</li>
+      <li><strong>جدول المخزون</strong>: الأسطر مع <span class="fr">Stock physique</span> (من التصدير) و <span class="fr">Stock effectif</span> (الكمية الحقيقية).</li>
+      <li><strong>في الشريط الجانبي</strong>: <span class="fr">Seuil de stock faible</span>، وهو العتبة العامة للمخزون المنخفض. غيّرها إذا طلب الأستاذ ذلك.</li>
+    </ul>
+
+    <h3>خطوات الاستعمال</h3>
+    <ol class="steps">
+      <li>اقرأ البطاقات: إذا ظهر تنبيه أحمر فهناك مقالات نافدة.</li>
+      <li>اكتب اسم مستودع في <span class="fr">Filtrer par entrepôt</span>، أو اترك <span class="fr">Tous</span> لعرض الكل.</li>
+      <li>غيّر العرض من <span class="fr">Tout le stock</span> إلى <span class="fr">Alertes (aperçu)</span> لرؤية أول التنبيهات.</li>
+      <li>استعمل شريط التمرير يمين الجدول لرؤية بقية الأعمدة. يظهر أول 200 سطر فقط.</li>
+    </ol>
+    <div class="box tip">
+      <strong>ملاحظة</strong>
+      الجدول يعرض 200 سطر فقط. لرؤية الكل استعمل صفحة <span class="fr">Scanner / Rechercher</span> أو <span class="fr">Alertes de stock</span>.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="etiquette">
+    <h2><span class="num">5</span> إنشاء ملصق QR — صفحة <span class="fr">Étiquette QR</span></h2>
+    <p>هذه الصفحة تصنع ملصقاً لمنتج نهائي (سطر مخزون). الملصق فيه رمز QR ومعلومات: المقال، الاسم، الدفعة، المكان، المستودع، المخزون.</p>
+
+    <ol class="steps">
+      <li>اضغط <span class="fr">Étiquette QR</span> في القائمة الجانبية.</li>
+      <li>اكتب في خانة <span class="fr">Rechercher</span> رقم المقال أو جزءاً من اسم المنتج أو رقم الدفعة. مثال: <span class="fr">AAB-BC</span> أو <span class="fr">ACIER</span> أو <span class="fr">OF26-0101</span>.</li>
+      <li>افتح قائمة <span class="fr">Choisir la ligne de stock</span> واختر السطر الصحيح. لكل سطر: المقال، الدفعة، المكان، المستودع، الكمية الفعلية.</li>
+      <li>يظهر <strong>معاينة الملصق</strong>. تحقق من المعلومات قبل الطباعة.</li>
+      <li>اضغط <span class="fr">Télécharger l'étiquette (PNG)</span> لتنزيل الصورة.</li>
+      <li>اطبع الصورة وألصقها على المنتج أو على موقعه في المستودع.</li>
+    </ol>
+
+    <figure>
+      <img src="img/etiquette_stock.png" alt="مثال على ملصق QR لمنتج نهائي: رمز QR ومعلومات المقال والدفعة والمخزون">
+      <figcaption>مثال على ملصق QR لمنتج نهائي (مولّد بالتطبيق). الرمز يحتوي <code class="fr">MAKLADA-ID:1</code>.</figcaption>
+    </figure>
+
+    <ul>
+      <li>إذا ظهرت حالة <span class="fr">Rupture</span> فالكمية الفعلية صفر.</li>
+      <li>إذا ظهرت <span class="fr">Stock faible</span> فالكمية أقل من العتبة.</li>
+      <li>زر <span class="fr">Détails complets de la ligne</span> يعرض كل الحقول.</li>
+    </ul>
+    <div class="box warn">
+      <strong>لا يوجد نتيجة؟</strong>
+      تظهر رسالة <span class="fr">Aucun résultat</span>. جرّب رقماً آخر أو راجع كتابة اسم المنتج. إذا لم تكتب شيئاً يعرض التطبيق أول 50 سطراً.
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="scanner">
+    <h2><span class="num">6</span> مسح QR والبحث — صفحة <span class="fr">Scanner / Rechercher</span></h2>
+    <p>تستعملها لقراءة ملصق موجود، أو للبحث عن مقال أو مادة أولية بالكتابة.</p>
+
+    <h3>أولاً: مسح ملصق</h3>
+    <ol class="steps">
+      <li>اختر <span class="fr">Scanner une étiquette</span>.</li>
+      <li>اضغط <span class="fr">Prendre une photo</span> لالتقاط صورة بالكاميرا. أو ارفع صورة محفوظة في <span class="fr">Ou importer une image</span> (PNG أو JPG).</li>
+      <li>ينتظر التطبيق لحظة، ثم يعرض <span class="fr">Contenu détecté</span> (محتوى الرمز) وبيانات الفئة.</li>
+    </ol>
+
+    <h3>ثلاثة أنواع من رموز QR</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>نوع الرمز</th><th>المعنى</th><th>ما يعرضه التطبيق</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-cell">MAKLADA-ID:{id}</td><td>منتج نهائي (سطر مخزون)</td><td>بطاقة المنتج: المقال، الاسم، الدفعة، المكان، المستودع، المخزون الفعلي، الحالة.</td></tr>
+          <tr><td class="fr-cell">MAKLADA-MP:{id}</td><td>مادة أولية FM / MC</td><td>بطاقة المادة: العائلة، الكمية، الوحدة، العتبة، الحالة.</td></tr>
+          <tr><td class="fr-cell">MAKLADA-LIV:{id}</td><td>وصل تسليم</td><td>بيانات التسليم: الرمز، العميل، التاريخ، الحالة، الأسطر.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>ثانياً: البحث اليدوي</h3>
+    <ol class="steps">
+      <li>اختر <span class="fr">Recherche manuelle</span>.</li>
+      <li>اكتب في <span class="fr">Article, désignation ou lot</span> رقم المقال أو الاسم أو الدفعة.</li>
+      <li>تظهر النتائج: بطاقات المنتجات النهائية ثم المواد الأولية.</li>
+      <li>البحث الأخير يُحفظ في <span class="fr">Recherches récentes</span>، اضغط عليه للعودة إليه بسرعة.</li>
+    </ol>
+
+    <div class="box tip">
+      <strong>نصائح للمسح الناجح</strong>
+      أضواء جيدة، الرمز كامل داخل الصورة، الكاميرا ثابتة، وصوّر من مسافة قريبة (15–30 سم). إذا كان الملصق مطوياً أو بعيداً أو مهتزاً يفشل المسح.
+    </div>
+    <div class="box err">
+      <strong>خطأ: QR غير موجود</strong>
+      تظهر <span class="fr">Aucun QR Code détecté dans l'image.</span> أعد التصوير بصورة أوضح، أو استعمل البحث اليدوي.
+    </div>
+    <div class="box err">
+      <strong>خطأ: QR غير معروف</strong>
+      تظهر <span class="fr">QR Code non reconnu (format inattendu)</span> إذا كان الرمز من موقع آخر أو من ملصق آخر. استعمل الملصقات التي يولّدها التطبيق فقط.
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="masse">
+    <h2><span class="num">7</span> توليد الملصقات دفعة واحدة — <span class="fr">Génération en masse</span></h2>
+    <p>تُستعمل عندما تحتاج ملصقات كثيرة لمستودع كامل أو لبحث معين. النتيجة ملف ZIP فيه صورة PNG لكل سطر.</p>
+    <ol class="steps">
+      <li>اختر <span class="fr">Entrepôt</span> ثم اسم المستودع من القائمة، أو اختر <span class="fr">Recherche texte</span> واكتب كلمة بحث.</li>
+      <li>يظهر عدد الأسطر في <span class="fr">ligne(s) correspondante(s)</span>. تحقق من المعاينة.</li>
+      <li>اضغط <span class="fr">Générer … étiquette(s) (ZIP)</span>. يمرّ شريط تقدم حتى النهاية.</li>
+      <li>اضغط <span class="fr">Télécharger le ZIP</span> واحفظ الملف.</li>
+      <li>فُكّ ضغط الملف واطبع الصور.</li>
+    </ol>
+    <div class="box warn">
+      <strong>انتبه</strong>
+      إذا كان العدد أكبر من 300 سطر يظهر تنبيه، والتوليد يأخذ وقتاً أطول. ابدأ بمستودع واحد صغير في التمرين.
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="pdf">
+    <h2><span class="num">8</span> لوحة PDF للطباعة — <span class="fr">Planche PDF</span></h2>
+    <p>مثل الصفحة السابقة، لكن النتيجة ملف PDF جاهز للطباعة على ورق A4. كل صفحة فيها 10 ملصقات (عمودان × 5 صفوف).</p>
+    <ol class="steps">
+      <li>اختر <span class="fr">Entrepôt</span> أو <span class="fr">Recherche texte</span>، ثم حدّد المستودع أو اكتب البحث.</li>
+      <li>اضغط <span class="fr">Générer le PDF (…) étiquette(s)</span>.</li>
+      <li>اضغط <span class="fr">Télécharger le PDF</span>.</li>
+      <li>يمكنك أيضاً فتح الرابط عبر <span class="fr">Ouvrir le lien de téléchargement (Neon Object Storage)</span> لمشاركة الملف مع زميل.</li>
+    </ol>
+    <div class="box tip">
+      <strong>الفرق بين الصفحتين</strong>
+      <span class="fr">Génération en masse</span> = صور PNG منفصلة داخل ZIP. <span class="fr">Planche PDF</span> = ملف PDF واحد للطباعة المباشرة.
+    </div>
+    <div class="box warn">
+      <strong>أكثر من 200 سطر</strong>
+      يظهر تنبيه: الملف سيكون كبيراً والتوليد بطيئاً. إذا ظهرت رسالة عن تخزين Neon، حمّل الـ PDF من الزر العادي.
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="mp">
+    <h2><span class="num">9</span> المواد الأولية — <span class="fr">Matières premières</span></h2>
+    <p>هذه الصفحة لتتبع المواد الأولية من عائلتين: <span class="fr">FM</span> و <span class="fr">MC</span>. لكل مادة ملصق QR خاص بها، وحركات دخول وخروج.</p>
+
+    <h3>أ) عرض مادة وحركاتها</h3>
+    <ol class="steps">
+      <li>اختر <span class="fr">Liste et mouvements</span>.</li>
+      <li>حرّك الفلتر <span class="fr">Famille</span> إلى <span class="fr">Toutes</span> أو <span class="fr">FM</span> أو <span class="fr">MC</span>.</li>
+      <li>اكتب في <span class="fr">Recherche</span> للبحث بالمقال أو الاسم أو الدفعة أو المكان.</li>
+      <li>اضغط <span class="fr">Ouvrir</span> على السطر الذي تريده. يظهر قسم <span class="fr">Détail et mouvements</span>.</li>
+      <li>في التفاصيل تجد الملصق، وزر <span class="fr">Télécharger l'étiquette (PNG)</span>.</li>
+    </ol>
+
+    <h3>ب) إنشاء مادة جديدة</h3>
+    <ol class="steps">
+      <li>اختر <span class="fr">Nouvelle matière première</span>.</li>
+      <li>املأ الحقول:
+        <ul>
+          <li><span class="fr">Article</span>: يجب أن يبدأ بـ <span class="fr">FM-</span> أو <span class="fr">MC-</span>. مثال: <span class="fr">FM-DR17</span>.</li>
+          <li><span class="fr">Désignation</span> (الاسم)، <span class="fr">Numéro du lot</span> (الدفعة)، <span class="fr">Fournisseur</span> (المورّد، اختياري).</li>
+          <li><span class="fr">Quantité initiale</span> (الكمية)، <span class="fr">Unité</span> (الوحدة)، <span class="fr">Emplacement</span> (المكان)، <span class="fr">Entrepôt</span> (المستودع).</li>
+          <li><span class="fr">Seuil minimum</span> (العتبة): اتركها 0 لاستعمال العتبة العامة.</li>
+        </ul>
+      </li>
+      <li>اضغط <span class="fr">Créer la fiche</span>.</li>
+    </ol>
+
+    <figure>
+      <img src="img/etiquette_mp.png" alt="مثال على ملصق QR لمادة أولية: FM-DR17 والدفعة والكمية والعتبة">
+      <figcaption>مثال على ملصق QR لمادة أولية (مولّد بالتطبيق). الرمز يحتوي <code class="fr">MAKLADA-MP:7</code>.</figcaption>
+    </figure>
+
+    <h3>ج) تسجيل حركة مخزون</h3>
+    <ol class="steps">
+      <li>اختر المادة ثم اذهب إلى قسم <span class="fr">Entrée / sortie de stock</span>.</li>
+      <li>اختر <span class="fr">Entrée (+)</span> للإضافة أو <span class="fr">Sortie (−)</span> للخصم.</li>
+      <li>اكتب <span class="fr">Quantité</span> (الكمية) و <span class="fr">Motif</span> (السبب). مثال: استلام من المورّد، استهلاك في الإنتاج.</li>
+      <li>اضغط <span class="fr">Enregistrer le mouvement</span>.</li>
+      <li>افتح <span class="fr">Historique des mouvements</span> لرؤية الحركات السابقة.</li>
+    </ol>
+
+    <div class="box tip">
+      <strong>العتبة</strong>
+      قسم <span class="fr">Seuil minimum de cette fiche</span> يظهر فقط لحسابي <span class="fr">admin</span> و <span class="fr">responsable</span>. إذا كنت <span class="fr">magasinier</span> ستظهر لك رسالة أن تعديل العتبة من صلاحية المسؤول.
+    </div>
+    <div class="box err">
+      <strong>خطأ في المقال</strong>
+      تظهر <span class="fr">Article invalide : préfixe FM ou MC attendu</span> إذا لم يبدأ رقم المقال بـ FM- أو MC-. صحّح الرقم.
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="alertes">
+    <h2><span class="num">10</span> تنبيهات المخزون — <span class="fr">Alertes de stock</span></h2>
+    <p>هذه الصفحة تعرض المقالات التي تحتاج انتباهاً، للمنتجات النهائية والمواد الأولية معاً.</p>
+
+    <h3>معنى أنواع التنبيه</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>النوع بالفرنسية</th><th>المعنى</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-cell">Rupture</td><td>المخزون الفعلي صفر. يجب التزويد فوراً.</td></tr>
+          <tr><td class="fr-cell">Stock faible</td><td>المخزون الفعلي أقل من العتبة، لكنه ليس صفراً.</td></tr>
+          <tr><td class="fr-cell">Stock inconnu</td><td>الكمية فارغة في ملف التصدير. تحقق يدوياً.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>خطوات الاستعمال</h3>
+    <ol class="steps">
+      <li>اقرأ البطاقات الأربع في الأعلى: عدد النفاد، المنخفض، غير المعروف، والمجموع.</li>
+      <li>فلتر بـ <span class="fr">Type d'alerte</span> (النوع)، و <span class="fr">Portée</span> (منتج نهائي أو مادة أولية)، و <span class="fr">Famille MP</span> (FM أو MC).</li>
+      <li>اضغط <span class="fr">Exporter les alertes (CSV)</span> لتنزيل الجدول كملف Excel.</li>
+      <li>في قسم <span class="fr">Seuils minimums par article</span>: غيّر الأرقام في الجدول ثم اضغط <span class="fr">Enregistrer les seuils modifiés</span>.</li>
+      <li>لإضافة عتبة لمقال آخر: استعمل النموذج <span class="fr">Article</span> + <span class="fr">Seuil minimum</span> ثم <span class="fr">Enregistrer le seuil</span>.</li>
+    </ol>
+
+    <div class="box tip">
+      <strong>من يعدّل العتبات؟</strong>
+      فقط <span class="fr">admin</span> و <span class="fr">responsable</span>. إذا لم يظهر لك نموذج التعديل فهذا طبيعي لدور <span class="fr">magasinier</span>.
+    </div>
+    <div class="box tip">
+      <strong>قاعدة العتبة</strong>
+      العتبة الخاصة بالمقال تنطبق على مجموع مخزونه الفعلي في كل المستودعات. إذا لم توجد عتبة خاصة، تُطبَّق العتبة العامة.
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="livraisons">
+    <h2><span class="num">11</span> التسليمات — <span class="fr">Livraisons</span></h2>
+    <p>هذه الصفحة لإنشاء تسليم منتج نهائي. لها تبويبان: <span class="fr">Nouvelle livraison</span> (تسليم جديد) و <span class="fr">Historique</span> (السجل).</p>
+
+    <h3>أ) إنشاء تسليم جديد</h3>
+    <ol class="steps">
+      <li>في تبويب <span class="fr">Nouvelle livraison</span> اختر المنتج النهائي بطريقتين:
+        <ul>
+          <li><span class="fr">Sélection manuelle</span>: اكتب في <span class="fr">Rechercher le produit fini</span> ثم اختر السطر من <span class="fr">Ligne de stock (produit fini)</span>.</li>
+          <li><span class="fr">Scan QR</span>: صوّر أو ارفع صورة ملصق المنتج النهائي. يجب أن يكون الرمز من نوع <span class="fr">MAKLADA-ID</span>. إذا كان ملصق مادة أولية أو وصل تسليم يرفض التطبيق.</li>
+        </ul>
+      </li>
+      <li>تظهر بطاقة المنتج: المقال، الدفعة والمكان، والكمية المتاحة <span class="fr">Stock effectif dispo</span>.</li>
+      <li>في قسم <span class="fr">Détails de la livraison</span> املأ:
+        <ul>
+          <li><span class="fr">Client *</span>: اسم العميل (إلزامي).</li>
+          <li><span class="fr">Date de livraison</span>: التاريخ.</li>
+          <li><span class="fr">Statut initial</span>: <span class="fr">En préparation</span> أو <span class="fr">Expédiée</span>.</li>
+          <li><span class="fr">Quantité à livrer *</span>: الكمية (إلزامية، أكبر من صفر).</li>
+          <li><span class="fr">Notes (optionnel)</span>: ملاحظة، مثل رقم طلب العميل.</li>
+        </ul>
+      </li>
+      <li>اضغط <span class="fr">Enregistrer la livraison</span>.</li>
+      <li>يظهر <strong>الوصل (Bordereau)</strong> مع رمز QR. اضغط <span class="fr">Télécharger le bordereau (PNG)</span> وأرفقه مع الشحنة.</li>
+    </ol>
+
+    <figure>
+      <img src="img/bordereau.png" alt="مثال على وصل تسليم: رمز QR واسم العميل والتاريخ والحالة والأسطر">
+      <figcaption>مثال على وصل تسليم (مولّد بالتطبيق). الرمز يحتوي <code class="fr">MAKLADA-LIV:3</code>.</figcaption>
+    </figure>
+
+    <div class="box warn">
+      <strong>قاعدة المخزون — مهمة جداً</strong>
+      المخزون <strong>لا ينقص</strong> عندما يكون التسليم <span class="fr">En préparation</span>. ينقص فقط عند <span class="fr">Expédiée</span> أو <span class="fr">Livrée</span>. وإلغاء تسليم مُشحن (<span class="fr">Annulée</span>) يرجع الكمية إلى المخزون.
+    </div>
+    <div class="box err">
+      <strong>أخطاء محتملة</strong>
+      <span class="fr">Choisissez d'abord le produit fini</span> = لم تختر منتجاً. <span class="fr">Client obligatoire</span> = اسم العميل فارغ. <span class="fr">Quantité doit être supérieure à 0</span> = الكمية صفر. إذا كانت الكمية أكبر من المتاح يرفض التطبيق التسليم.
+    </div>
+
+    <h3>ب) السجل وتغيير الحالة</h3>
+    <ol class="steps">
+      <li>اختر تبويب <span class="fr">Historique</span>.</li>
+      <li>فلتر بـ <span class="fr">Statut</span> (الحالة) أو اكتب اسم العميل في <span class="fr">Client (recherche)</span>.</li>
+      <li>اضغط <span class="fr">Détail</span> على سطر لفتح تفاصيله ووصله.</li>
+      <li>لتغيير الحالة استعمل <span class="fr">Changer le statut</span>: <span class="fr">Marquer expédiée</span> (شحن)، <span class="fr">Marquer livrée</span> (تم التسليم)، أو <span class="fr">Annuler</span> (إلغاء).</li>
+    </ol>
+    <div class="box tip">
+      <strong>من يلغي تسليماً؟</strong>
+      <span class="fr">Annuler</span> متاح فقط لحسابي <span class="fr">admin</span> و <span class="fr">responsable</span>. عند الوصول إلى حالة نهائية لا تبقى أي حالة أخرى متاحة.
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section id="scenario">
+    <h2><span class="num">12</span> تمرين كامل خطوة بخطوة</h2>
+    <p>جرّب هذا السيناريو بالترتيب. يأخذ 10 دقائق.</p>
+    <div class="scenario">
+      <ol>
+        <li>ادخل بحساب <span class="fr">magasinier</span> / <span class="fr">mag123</span>.</li>
+        <li>افتح <span class="fr">Accueil</span> واقرأ عدد التنبيهات وعدد الأسطر.</li>
+        <li>افتح <span class="fr">Étiquette QR</span>، ابحث عن <span class="fr">AAB-BC</span>، اختر أول سطر، ونزّل الملصق (PNG).</li>
+        <li>افتح <span class="fr">Scanner / Rechercher</span>، اختر <span class="fr">Scanner une étiquette</span>، وارفع صورة الملصق الذي نزّلته. يجب أن تظهر بطاقة المنتج.</li>
+        <li>افتح <span class="fr">Livraisons</span> ← <span class="fr">Nouvelle livraison</span>. اختر المنتج، اكتب عميلاً، الكمية 1، واختر <span class="fr">Expédiée</span>. اضغط <span class="fr">Enregistrer la livraison</span> ونزّل الوصل.</li>
+        <li>ارجع إلى <span class="fr">Étiquette QR</span> لنفس السطر: لاحظ أن <span class="fr">Stock effectif</span> نقص بمقدار 1.</li>
+        <li>افتح <span class="fr">Historique</span> وشاهد التسليم الجديد. اضغط <span class="fr">Détail</span> ثم <span class="fr">Marquer livrée</span>.</li>
+      </ol>
+    </div>
+    <div class="box ok">
+      <strong>النتيجة المتوقعة</strong>
+      ملصق QR صحيح، مسح ناجح، تسليم مسجل، وصل مع QR، ومخزون فعلي منقوص. هذا هو مسار العمل الكامل للتطبيق.
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section id="errors">
+    <h2><span class="num">13</span> أخطاء شائعة وحلولها</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الرسالة في التطبيق</th><th>السبب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-cell">Nom d'utilisateur ou mot de passe incorrect.</td><td>اسم المستخدم أو كلمة المرور خاطئان.</td><td>تحقق من الحساب في جدول الحسابات وأعد الكتابة بدون مسافات.</td></tr>
+          <tr><td class="fr-cell">Aucun QR Code détecté dans l'image.</td><td>الصورة غير واضحة أو الرمز مبتور.</td><td>صوّر من جديد بإضاءة جيدة، أو استعمل البحث اليدوي.</td></tr>
+          <tr><td class="fr-cell">QR Code non reconnu (format inattendu)</td><td>الرمز ليس من التطبيق.</td><td>استعمل ملصقاً ولّده التطبيق.</td></tr>
+          <tr><td class="fr-cell">QR produit fini reconnu mais ligne introuvable</td><td>الرمز قديم أو السطر حُذف.</td><td>ابحث يدوياً وأنشئ ملصقاً جديداً.</td></tr>
+          <tr><td class="fr-cell">Aucun résultat</td><td>لا يوجد تطابق للبحث.</td><td>جرّب كلمة أقصر، أو رقم دفعة، أو امسح المسافات.</td></tr>
+          <tr><td class="fr-cell">Client obligatoire</td><td>اسم العميل فارغ.</td><td>اكتب اسم العميل قبل الحفظ.</td></tr>
+          <tr><td class="fr-cell">Quantité doit être supérieure à 0</td><td>الكمية صفر أو سالبة.</td><td>اكتب كمية أكبر من صفر.</td></tr>
+          <tr><td class="fr-cell">Article invalide : préfixe FM ou MC attendu</td><td>رقم مادة أولية لا يبدأ بـ FM- أو MC-.</td><td>صحّح الرقم، مثال: FM-DR17.</td></tr>
+          <tr><td class="fr-cell">Seuls les rôles admin et responsable peuvent annuler une livraison.</td><td>حسابك magasinier.</td><td>اطلب من المسؤول إلغاء التسليم.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box tip">
+      <strong>الصفحة لا تفتح أو تتوقف</strong>
+      حدّث الصفحة (F5). إذا بقي المشكل أبلغ الأستاذ مع صورة للشاشة والرسالة الظاهرة.
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section id="glossaire">
+    <h2><span class="num">14</span> قاموس المصطلحات الفرنسية</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>بالفرنسية</th><th>المعنى بالعربية</th></tr></thead>
+        <tbody>
+          <tr><td class="fr-cell">Connexion / Se connecter / Se déconnecter</td><td>تسجيل الدخول / دخول / خروج</td></tr>
+          <tr><td class="fr-cell">Nom d'utilisateur / Mot de passe</td><td>اسم المستخدم / كلمة المرور</td></tr>
+          <tr><td class="fr-cell">Accueil</td><td>الصفحة الرئيسية</td></tr>
+          <tr><td class="fr-cell">Étiquette QR</td><td>ملصق QR</td></tr>
+          <tr><td class="fr-cell">Scanner / Rechercher</td><td>مسح / بحث</td></tr>
+          <tr><td class="fr-cell">Génération en masse</td><td>توليد دفعة واحدة</td></tr>
+          <tr><td class="fr-cell">Planche PDF</td><td>لوحة PDF للطباعة</td></tr>
+          <tr><td class="fr-cell">Matières premières (FM / MC)</td><td>المواد الأولية (عائلتان)</td></tr>
+          <tr><td class="fr-cell">Alertes de stock</td><td>تنبيهات المخزون</td></tr>
+          <tr><td class="fr-cell">Livraisons / Nouvelle livraison / Historique</td><td>التسليمات / تسليم جديد / السجل</td></tr>
+          <tr><td class="fr-cell">Numéro d'article / Désignation</td><td>رقم المقال / التسمية</td></tr>
+          <tr><td class="fr-cell">Numéro du lot</td><td>رقم الدفعة</td></tr>
+          <tr><td class="fr-cell">Emplacement / Entrepôt / Site</td><td>المكان / المستودع / الموقع</td></tr>
+          <tr><td class="fr-cell">Stock physique</td><td>المخزون في ملف التصدير</td></tr>
+          <tr><td class="fr-cell">Stock effectif</td><td>المخزون الفعلي (بعد التسليمات)</td></tr>
+          <tr><td class="fr-cell">Rupture / Stock faible / Stock inconnu</td><td>نفاد / مخزون منخفض / مخزون غير معروف</td></tr>
+          <tr><td class="fr-cell">Seuil minimum</td><td>العتبة الدنيا</td></tr>
+          <tr><td class="fr-cell">Entrée (+) / Sortie (−)</td><td>دخول / خروج</td></tr>
+          <tr><td class="fr-cell">Mouvement / Motif</td><td>حركة مخزون / السبب</td></tr>
+          <tr><td class="fr-cell">Client / Quantité / Statut</td><td>العميل / الكمية / الحالة</td></tr>
+          <tr><td class="fr-cell">En préparation / Expédiée / Livrée / Annulée</td><td>قيد التحضير / مُشحن / تم التسليم / ملغى</td></tr>
+          <tr><td class="fr-cell">Bordereau de livraison</td><td>وصل التسليم</td></tr>
+          <tr><td class="fr-cell">Télécharger / Enregistrer / Ouvrir</td><td>تنزيل / حفظ / فتح</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Maklada — دليل الطالب لاستخدام التطبيق. الواجهة بالفرنسية والشرح بالعربية. الحسابات الافتراضية للتدريب فقط.
+  </footer>
+
+</div>
+</body>
+</html>
